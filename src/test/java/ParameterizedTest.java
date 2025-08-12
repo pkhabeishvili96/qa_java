@@ -1,3 +1,4 @@
+import com.example.Feline;
 import com.example.Lion;
 import org.junit.Assert;
 import org.junit.Test;
@@ -9,13 +10,14 @@ public class ParameterizedTest {
 
     private final boolean hasMane;
     private final String sex;
+    Feline feline;
 
     public ParameterizedTest(String sex, boolean hasMane) {
         this.sex = sex;
         this.hasMane = hasMane;
     }
 
-    @Parameterized.Parameters
+    @Parameterized.Parameters(name = "Тестовые данные: {0} {1}")
     public static Object[][] getMane() {
         return new Object[][] {
                 {"Самец", true},
@@ -25,7 +27,7 @@ public class ParameterizedTest {
 
     @Test
     public void doesHaveManeTest() throws Exception {
-        Lion lion = new Lion(sex);
+        Lion lion = new Lion(sex, feline);
         Assert.assertEquals(hasMane, lion.doesHaveMane());
     }
 }

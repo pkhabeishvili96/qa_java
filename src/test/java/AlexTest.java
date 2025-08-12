@@ -16,7 +16,7 @@ public class AlexTest {
     Feline feline;
 
     @Test
-    public void getKittensTest() {
+    public void getKittensTest() throws Exception {
         Alex alex = new Alex(feline);
         int kittens = alex.getKittens();
         Assert.assertEquals(0, kittens);
@@ -37,14 +37,14 @@ public class AlexTest {
     }
 
     @Test
-    public void getFriendsTest() {
+    public void getFriendsTest() throws Exception {
         Alex alex = new Alex(feline);
         List<String> friends = alex.getFriends();
         Assert.assertEquals((List.of("Марти", "Глория", "Мелман")), friends);
     }
 
     @Test
-    public void getPlaceOfLivingTest() {
+    public void getPlaceOfLivingTest() throws Exception {
         Alex alex = new Alex(feline);
         String place = alex.getPlaceOfLiving();
         Assert.assertEquals("Нью-Йоркский зоопарк", place);
